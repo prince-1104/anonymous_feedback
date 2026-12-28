@@ -1,9 +1,15 @@
 import { prisma } from '@/lib/prisma';
 import { z } from 'zod';
+import { countWords, MAX_MESSAGE_WORDS } from '@/schemas/messageSchema';
 
 const messageSchema = z.object({
   username: z.string().min(3),
-  content: z.string().min(1, 'Message cannot be empty'),
+  content: z
+    .string()
+    .min(1, 'Message cannot be empty')
+    .refine((value) => countWords(value) <= MAX_MESSAGE_WORDS, {
+      message: `Message must not be longer than ${MAX_MESSAGE_WORDS} words.`,
+    }),
 });
 
 export async function POST(request: Request) {

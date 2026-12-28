@@ -20,7 +20,11 @@ import {
 import { Textarea } from '@/components/ui/textarea';
 import { toast } from 'sonner';
 import { ApiResponse } from '../../../../types/ApiResponse';
-import { messageSchema } from '@/schemas/messageSchema';
+import {
+  countWords,
+  MAX_MESSAGE_WORDS,
+  messageSchema,
+} from '@/schemas/messageSchema';
 
 export default function SendMessage() {
   const { username } = useParams<{ username: string }>();
@@ -32,6 +36,7 @@ export default function SendMessage() {
   });
 
   const messageContent = form.watch('content');
+  const wordCount = countWords(messageContent ?? '');
 
   const onSubmit = async (data: z.infer<typeof messageSchema>) => {
     setIsLoading(true);
@@ -53,7 +58,7 @@ export default function SendMessage() {
   return (
     <div className="mesh-bg flex min-h-screen flex-col">
       <header className="border-b border-white/10 px-4 py-4 sm:px-6">
-        <Link href="/" className="mx-auto flex max-w-lg items-center gap-2.5">
+        <Link href="/" className="mx-auto flex max-w-2xl items-center gap-2.5">
           <div className="flex size-8 items-center justify-center rounded-lg bg-primary/15 text-primary">
             <MessageSquareQuote className="size-4" />
           </div>
@@ -62,7 +67,7 @@ export default function SendMessage() {
       </header>
 
       <main className="flex flex-1 items-center justify-center px-4 py-12 sm:px-6">
-        <div className="glass-panel glow-ring w-full max-w-lg p-8 sm:p-10">
+        <div className="glass-panel glow-ring w-full max-w-2xl p-8 sm:p-10">
           <div className="mb-8 text-center">
             <div className="mx-auto mb-4 flex size-14 items-center justify-center rounded-2xl bg-primary/15 text-primary">
               <MessageSquareQuote className="size-7" />
@@ -87,18 +92,33 @@ export default function SendMessage() {
                     <FormControl>
                       <Textarea
                         placeholder="Write your anonymous message here..."
-                        className="min-h-[140px] resize-none border-white/10 bg-black/20 text-[15px] leading-relaxed"
+                        className="min-h-[180px] max-h-[480px] resize-y border-white/10 bg-black/20 text-[15px] leading-relaxed"
                         {...field}
                       />
                     </FormControl>
-                    <FormMessage />
+                    <div className="flex items-center justify-between gap-3">
+                      <FormMessage />
+                      <p
+                        className={
+                          wordCount > MAX_MESSAGE_WORDS
+                            ? 'text-xs text-destructive'
+                            : 'text-xs text-muted-foreground'
+                        }
+                      >
+                        {wordCount.toLocaleString()} / {MAX_MESSAGE_WORDS.toLocaleString()} words
+                      </p>
+                    </div>
                   </FormItem>
                 )}
               />
               <Button
                 type="submit"
                 className="h-11 w-full gap-2 shadow-lg shadow-primary/25"
-                disabled={isLoading || !messageContent?.trim()}
+                disabled={
+                  isLoading ||
+                  !messageContent?.trim() ||
+                  wordCount > MAX_MESSAGE_WORDS
+                }
               >
                 {isLoading ? (
                   <>

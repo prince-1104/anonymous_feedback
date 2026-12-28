@@ -99,7 +99,9 @@ export function MessageCard({ message, onMessageDeleteAction }: MessageCardProps
         </div>
       </CardHeader>
       <CardContent className="pt-0">
-        <p className="text-[15px] leading-relaxed text-foreground/90">{message.content}</p>
+        <p className="max-h-80 overflow-y-auto whitespace-pre-wrap break-words text-[15px] leading-relaxed text-foreground/90">
+          {message.content}
+        </p>
         {feedback && (
           <p
             className={cn(
