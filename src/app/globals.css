@@ -6,21 +6,8 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
+  --font-sans: var(--font-archivo);
+  --font-typed: var(--font-courier-prime);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -32,84 +19,44 @@
   --color-secondary-foreground: var(--secondary-foreground);
   --color-secondary: var(--secondary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-primary-edge: var(--primary-edge);
   --color-primary: var(--primary);
   --color-popover-foreground: var(--popover-foreground);
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
+  --color-marigold: var(--marigold);
+  --color-success: var(--success);
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
   --radius-xl: calc(var(--radius) + 4px);
 }
 
+/* Inland-letter blue, postbox enamel, ink. */
 :root {
-  --radius: 0.75rem;
-  --background: oklch(0.985 0.002 265);
-  --foreground: oklch(0.18 0.02 265);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.18 0.02 265);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.18 0.02 265);
-  --primary: oklch(0.52 0.22 285);
-  --primary-foreground: oklch(0.99 0 0);
-  --secondary: oklch(0.96 0.01 265);
-  --secondary-foreground: oklch(0.25 0.03 265);
-  --muted: oklch(0.96 0.01 265);
-  --muted-foreground: oklch(0.5 0.02 265);
-  --accent: oklch(0.94 0.03 285);
-  --accent-foreground: oklch(0.35 0.12 285);
-  --destructive: oklch(0.58 0.22 25);
-  --border: oklch(0.91 0.01 265);
-  --input: oklch(0.91 0.01 265);
-  --ring: oklch(0.52 0.22 285);
-  --chart-1: oklch(0.55 0.22 285);
-  --chart-2: oklch(0.6 0.18 250);
-  --chart-3: oklch(0.65 0.15 200);
-  --chart-4: oklch(0.7 0.12 160);
-  --chart-5: oklch(0.75 0.1 120);
-  --sidebar: oklch(0.99 0 0);
-  --sidebar-foreground: oklch(0.18 0.02 265);
-  --sidebar-primary: oklch(0.52 0.22 285);
-  --sidebar-primary-foreground: oklch(0.99 0 0);
-  --sidebar-accent: oklch(0.96 0.01 265);
-  --sidebar-accent-foreground: oklch(0.25 0.03 265);
-  --sidebar-border: oklch(0.91 0.01 265);
-  --sidebar-ring: oklch(0.52 0.22 285);
-}
-
-.dark {
-  --background: oklch(0.14 0.025 265);
-  --foreground: oklch(0.97 0.005 265);
-  --card: oklch(0.19 0.03 265);
-  --card-foreground: oklch(0.97 0.005 265);
-  --popover: oklch(0.19 0.03 265);
-  --popover-foreground: oklch(0.97 0.005 265);
-  --primary: oklch(0.62 0.22 285);
-  --primary-foreground: oklch(0.99 0 0);
-  --secondary: oklch(0.24 0.03 265);
-  --secondary-foreground: oklch(0.92 0.01 265);
-  --muted: oklch(0.24 0.03 265);
-  --muted-foreground: oklch(0.65 0.02 265);
-  --accent: oklch(0.28 0.06 285);
-  --accent-foreground: oklch(0.88 0.05 285);
-  --destructive: oklch(0.62 0.22 25);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 12%);
-  --ring: oklch(0.62 0.22 285);
-  --chart-1: oklch(0.62 0.22 285);
-  --chart-2: oklch(0.65 0.18 250);
-  --chart-3: oklch(0.68 0.15 200);
-  --chart-4: oklch(0.7 0.12 160);
-  --chart-5: oklch(0.72 0.1 120);
-  --sidebar: oklch(0.17 0.03 265);
-  --sidebar-foreground: oklch(0.97 0.005 265);
-  --sidebar-primary: oklch(0.62 0.22 285);
-  --sidebar-primary-foreground: oklch(0.99 0 0);
-  --sidebar-accent: oklch(0.24 0.03 265);
-  --sidebar-accent-foreground: oklch(0.92 0.01 265);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.62 0.22 285);
+  --radius: 0.375rem;
+  --background: #bfd8e8;
+  --foreground: #13233f;
+  --card: #ffffff;
+  --card-foreground: #13233f;
+  --popover: #ffffff;
+  --popover-foreground: #13233f;
+  --primary: #c4161c;
+  --primary-edge: #860c11;
+  --primary-foreground: #ffffff;
+  --secondary: #dfebf3;
+  --secondary-foreground: #13233f;
+  --muted: #e8f1f6;
+  --muted-foreground: #3d5069;
+  --accent: #dfebf3;
+  --accent-foreground: #13233f;
+  --destructive: #a80f2c;
+  --border: #13233f2e;
+  --input: #6f8299;
+  --ring: #13233f;
+  --marigold: #f6b81a;
+  --success: #17633d;
 }
 
 @layer base {
@@ -117,30 +64,115 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground antialiased;
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  a:focus-visible {
+    @apply outline-2 outline-offset-4 outline-ring;
   }
 }
 
-@layer utilities {
-  .mesh-bg {
-    background-color: var(--background);
-    background-image:
-      radial-gradient(ellipse 80% 50% at 50% -20%, oklch(0.45 0.18 285 / 35%), transparent),
-      radial-gradient(ellipse 60% 40% at 100% 0%, oklch(0.4 0.15 250 / 20%), transparent),
-      radial-gradient(ellipse 50% 30% at 0% 100%, oklch(0.35 0.12 300 / 15%), transparent);
+@layer components {
+  /* Wide, heavy signage lettering: same family as the body text, stretched. */
+  .display {
+    font-weight: 800;
+    font-stretch: 118%;
+    letter-spacing: -0.025em;
+    line-height: 1;
+    text-wrap: balance;
   }
 
-  .glass-panel {
-    @apply rounded-2xl border border-white/10 bg-card/80 shadow-xl shadow-black/20 backdrop-blur-xl;
-  }
-
-  .gradient-text {
-    @apply bg-gradient-to-r from-violet-400 via-indigo-400 to-violet-300 bg-clip-text text-transparent;
-  }
-
-  .glow-ring {
+  .paper {
+    background: var(--card);
+    border-radius: 3px;
     box-shadow:
-      0 0 0 1px oklch(1 0 0 / 8%),
-      0 0 40px -12px oklch(0.55 0.22 285 / 40%);
+      0 1px 0 #13233f26,
+      0 14px 28px -14px #13233f59;
+  }
+
+  .stamp {
+    --hole: 4px;
+    display: grid;
+    place-items: center;
+    padding: 9px;
+    background: var(--marigold);
+    /* Holes repeat every 12px, so keep both sides a multiple of that. */
+    mask:
+      linear-gradient(#000 0 0) center / calc(100% - 12px) calc(100% - 12px) no-repeat,
+      radial-gradient(circle var(--hole), #0000 97%, #000) -6px -6px / 12px 12px;
+  }
+
+  .tilt {
+    perspective: 900px;
+  }
+  .tilt-face {
+    height: 100%;
+    transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+    transition: transform 220ms ease-out;
+  }
+
+  /* --fold: 1 is folded shut, 0 is flat. Panels hinge on the middle one. */
+  .folding-letter {
+    --fold: 0;
+    display: grid;
+    perspective: 1600px;
+    filter: drop-shadow(0 14px 14px #13233f33);
+  }
+  .folding-letter > li {
+    background: var(--card);
+    padding: 2rem 1.5rem;
+  }
+  .folding-letter > li:first-child {
+    transform-origin: bottom;
+    transform: rotateX(calc(var(--fold) * -82deg));
+  }
+  .folding-letter > li:nth-child(2) {
+    border-block: 1px dashed #13233f47;
+  }
+  .folding-letter > li:last-child {
+    transform-origin: top;
+    transform: rotateX(calc(var(--fold) * 82deg));
+  }
+
+  @media (width >= 48rem) {
+    .folding-letter {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .folding-letter > li {
+      padding: 2.5rem 2rem 3rem;
+    }
+    .folding-letter > li:first-child {
+      transform-origin: right;
+      transform: rotateY(calc(var(--fold) * 82deg));
+    }
+    .folding-letter > li:nth-child(2) {
+      border-block: 0;
+      border-inline: 1px dashed #13233f47;
+    }
+    .folding-letter > li:last-child {
+      transform-origin: left;
+      transform: rotateY(calc(var(--fold) * -82deg));
+    }
+  }
+
+  /* A letter landing on the mat. */
+  .deliver {
+    animation: deliver 520ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+    animation-delay: calc(min(var(--i, 0), 8) * 60ms);
+  }
+}
+
+@keyframes deliver {
+  from {
+    opacity: 0;
+    transform: perspective(900px) translateY(-56px) rotateX(48deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tilt-face {
+    transform: none;
+  }
+  .deliver {
+    animation: none;
   }
 }

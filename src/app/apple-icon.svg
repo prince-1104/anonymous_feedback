@@ -1,12 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" fill="none">
-  <defs>
-    <linearGradient id="g" x1="0" y1="180" x2="180" y2="0" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#4f46e5"/>
-      <stop offset="1" stop-color="#a855f7"/>
-    </linearGradient>
-  </defs>
-  <rect width="180" height="180" rx="40" fill="url(#g)"/>
-  <rect x="45" y="90" width="22" height="45" rx="11" fill="#fff" fill-opacity="0.75"/>
-  <rect x="79" y="68" width="22" height="67" rx="11" fill="#fff"/>
-  <rect x="113" y="45" width="22" height="90" rx="11" fill="#fff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="180" height="180">
+  <rect width="32" height="32" fill="#bfd8e8"/>
+  <path d="M7 11a9 6.5 0 0 1 18 0v1H7z" fill="#c4161c"/>
+  <path d="M9 13h14v12H9z" fill="#c4161c"/>
+  <path d="M8 25h16v3H8zM11.500 15h9v2.500h-9z" fill="#13233f"/>
+  <path d="M12.500 19.500h7v3.500h-7z" fill="#fff"/>
 </svg>

@@ -2,165 +2,130 @@
 
 import Link from 'next/link';
 import { useSession } from 'next-auth/react';
-import {
-  ArrowRight,
-  Link2,
-  Mail,
-  Shield,
-  Sparkles,
-  Zap,
-} from 'lucide-react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-} from '@/components/ui/carousel';
 import { Button } from '@/components/ui/button';
-import Autoplay from 'embla-carousel-autoplay';
+import { FoldingLetter } from '@/components/motion/FoldingLetter';
+import { Postbox } from '@/components/motion/Postbox';
+import { Tilt } from '@/components/motion/Tilt';
+import { cn } from '@/lib/utils';
 import messages from '@/messages.json';
 
-const features = [
+const steps = [
   {
-    icon: Shield,
-    title: 'Truly anonymous',
-    description: 'Senders stay hidden. You only see the message.',
+    title: 'Share your link',
+    description: 'You get one address. Put it in a bio, a story or the team chat.',
   },
   {
-    icon: Link2,
-    title: 'One link',
-    description: 'Share a single URL across social, bio, or team chats.',
+    title: 'They write, unsigned',
+    description: 'No account and no name. All they see is a blank page and a send button.',
   },
   {
-    icon: Zap,
-    title: 'Instant inbox',
-    description: 'Messages land in your dashboard in real time.',
+    title: 'You read it',
+    description: 'Letters wait in your inbox. Keep them, delete them, or close the slot for a while.',
   },
 ];
+
+const pile = [
+  'md:-rotate-3 md:translate-y-4',
+  'md:rotate-2 md:-translate-y-3',
+  'md:-rotate-1 md:translate-y-8',
+];
+
+function Step({ title, description }: (typeof steps)[number]) {
+  return (
+    <>
+      <h3 className="display text-xl">{title}</h3>
+      <p className="mt-3 leading-relaxed text-muted-foreground">{description}</p>
+    </>
+  );
+}
 
 export default function Home() {
   const { data: session } = useSession();
 
   return (
     <>
-      <section className="relative overflow-hidden px-4 pb-20 pt-16 sm:px-6 sm:pt-24">
-        <div className="pointer-events-none absolute inset-0 -z-10">
-          <div className="absolute left-1/2 top-0 h-[500px] w-[800px] -translate-x-1/2 rounded-full bg-primary/20 blur-[120px]" />
-        </div>
-
-        <div className="mx-auto max-w-4xl text-center">
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-sm text-muted-foreground backdrop-blur-sm">
-            <Sparkles className="size-4 text-primary" />
-            Anonymous feedback, reimagined
-          </div>
-
-          <h1 className="text-4xl font-bold tracking-tight sm:text-6xl sm:leading-[1.1]">
-            Hear what people{' '}
-            <span className="gradient-text">really think</span>
+      <section className="relative overflow-hidden lg:flex lg:min-h-[calc(100svh-4rem)] lg:items-center">
+        <div className="pointer-events-none relative z-10 mx-auto w-full max-w-6xl px-4 pt-10 sm:px-6 lg:py-16">
+          <h1 className="display max-w-[8.5ch] text-[clamp(2.75rem,6.6vw,5.75rem)]">
+            Get the letters nobody would sign
           </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground leading-relaxed">
-            True Feedback gives you a beautiful link to collect honest, anonymous
-            messages — without revealing anyone&apos;s identity.
+          <p className="mt-6 max-w-md text-lg leading-relaxed">
+            Share one link. Anyone can write to you, and nobody has to say who they are.
           </p>
-
-          <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <div className="pointer-events-auto mt-8 flex w-fit flex-wrap gap-3">
             {session ? (
-              <Button size="lg" asChild className="h-12 px-8 shadow-lg shadow-primary/25">
-                <Link href="/dashboard" className="gap-2">
-                  Open dashboard
-                  <ArrowRight className="size-4" />
-                </Link>
+              <Button size="lg" asChild>
+                <Link href="/dashboard">Open your inbox</Link>
               </Button>
             ) : (
               <>
-                <Button size="lg" asChild className="h-12 px-8 shadow-lg shadow-primary/25">
-                  <Link href="/sign-up" className="gap-2">
-                    Create free account
-                    <ArrowRight className="size-4" />
-                  </Link>
+                <Button size="lg" asChild>
+                  <Link href="/sign-up">Get your link</Link>
                 </Button>
-                <Button
-                  size="lg"
-                  variant="outline"
-                  asChild
-                  className="h-12 border-white/10 px-8"
-                >
+                <Button size="lg" variant="outline" asChild>
                   <Link href="/sign-in">Sign in</Link>
                 </Button>
               </>
             )}
           </div>
         </div>
+        <Postbox
+          shift={0.23}
+          className="h-[min(110vw,30rem)] w-full lg:absolute lg:inset-0 lg:h-full"
+        />
+      </section>
 
-        <div className="mx-auto mt-16 grid max-w-4xl gap-4 sm:grid-cols-3">
-          {features.map(({ icon: Icon, title, description }) => (
-            <div
-              key={title}
-              className="glass-panel p-5 text-center sm:text-left"
-            >
-              <div className="mx-auto mb-3 flex size-10 items-center justify-center rounded-xl bg-primary/15 text-primary sm:mx-0">
-                <Icon className="size-5" />
-              </div>
-              <h3 className="font-semibold">{title}</h3>
-              <p className="mt-1 text-sm text-muted-foreground">{description}</p>
-            </div>
-          ))}
+      <section className="overflow-hidden py-20 sm:py-28">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <h2 className="display mb-10 text-3xl sm:text-5xl">How a letter reaches you</h2>
+          <FoldingLetter
+            panels={[
+              <Step key="share" {...steps[0]} />,
+              <Step key="write" {...steps[1]} />,
+              <Step key="read" {...steps[2]} />,
+            ]}
+          />
         </div>
       </section>
 
-      <section className="border-t border-white/10 px-4 py-16 sm:px-6">
-        <div className="mx-auto max-w-lg text-center mb-8">
-          <h2 className="text-2xl font-bold">What people are saying</h2>
-          <p className="mt-2 text-sm text-muted-foreground">
-            Real anonymous messages from the community
-          </p>
-        </div>
-
-        <Carousel
-          plugins={[Autoplay({ delay: 3500 })]}
-          className="mx-auto w-full max-w-xl"
-        >
-          <CarouselContent>
+      <section className="overflow-hidden bg-primary py-20 text-primary-foreground sm:py-28">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <h2 className="display text-3xl sm:text-5xl">The kind of thing that turns up</h2>
+          <p className="mt-4">Three examples of what people write.</p>
+          <ul className="mt-12 grid gap-5 md:grid-cols-3 md:gap-6 md:pb-10">
             {messages.map((message, index) => (
-              <CarouselItem key={index} className="p-2">
-                <Card className="border-white/10 bg-card/80 backdrop-blur-sm">
-                  <CardHeader className="pb-2">
-                    <CardTitle className="text-base">{message.title}</CardTitle>
-                  </CardHeader>
-                  <CardContent className="flex items-start gap-3">
-                    <Mail className="mt-0.5 size-4 shrink-0 text-primary" />
-                    <div className="text-left">
-                      <p className="text-sm leading-relaxed text-foreground/90">
-                        {message.content}
-                      </p>
-                      <p className="mt-2 text-xs text-muted-foreground">
-                        {message.received}
-                      </p>
-                    </div>
-                  </CardContent>
-                </Card>
-              </CarouselItem>
+              <li key={message.title} className={cn(pile[index % pile.length])}>
+                <Tilt className="h-full">
+                  <figure className="paper flex h-full flex-col md:min-h-56 p-6 text-card-foreground">
+                    <blockquote className="font-typed text-lg leading-relaxed">
+                      {message.content}
+                    </blockquote>
+                    <figcaption className="mt-auto pt-6 text-sm text-muted-foreground">
+                      {message.title}
+                    </figcaption>
+                  </figure>
+                </Tilt>
+              </li>
             ))}
-          </CarouselContent>
-        </Carousel>
+          </ul>
+        </div>
       </section>
 
-      <footer className="border-t border-white/10 px-4 py-10 sm:px-6">
-        <div className="mx-auto flex max-w-4xl flex-col items-center justify-center gap-4 sm:flex-row">
+      <footer className="py-10">
+        <div className="mx-auto flex max-w-6xl flex-wrap px-4 sm:px-6 gap-x-8 gap-y-2 text-sm font-medium">
           <a
             href="https://feedback.doptonin.online/u/Prince"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-sm text-muted-foreground transition-colors hover:text-primary"
+            className="py-2 underline-offset-4 hover:underline"
           >
             Send feedback to admin
           </a>
-          <span className="hidden text-white/20 sm:inline">·</span>
           <a
             href="https://www.linkedin.com/in/prince1104/"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-sm text-muted-foreground transition-colors hover:text-primary"
+            className="py-2 underline-offset-4 hover:underline"
           >
             LinkedIn
           </a>

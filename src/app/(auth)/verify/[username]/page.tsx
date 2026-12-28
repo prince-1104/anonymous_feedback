@@ -12,6 +12,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import {
   Form,
+  FormControl,
   FormField,
   FormItem,
   FormLabel,
@@ -72,11 +73,12 @@ export default function VerifyAccount() {
     >
       {message && (
         <div
+          role="status"
           className={cn(
             'mb-5 rounded-lg border px-4 py-3 text-sm',
             isError
               ? 'border-destructive/30 bg-destructive/10 text-destructive'
-              : 'border-emerald-500/30 bg-emerald-500/10 text-emerald-400'
+              : 'border-success/40 bg-success/10 text-success'
           )}
         >
           {message}
@@ -91,22 +93,25 @@ export default function VerifyAccount() {
             render={({ field }) => (
               <FormItem>
                 <FormLabel>Verification code</FormLabel>
-                <Input
-                  {...field}
-                  type="text"
-                  inputMode="numeric"
-                  pattern="\d*"
-                  maxLength={6}
-                  placeholder="000000"
-                  className="h-12 border-white/10 bg-black/20 text-center text-lg tracking-[0.4em] font-mono"
-                />
+                <FormControl>
+                  <Input
+                    {...field}
+                    autoComplete="one-time-code"
+                    type="text"
+                    inputMode="numeric"
+                    pattern="\d*"
+                    maxLength={6}
+                    placeholder="000000"
+                    className="h-14 text-center font-typed text-2xl tracking-[0.4em]"
+                  />
+                </FormControl>
                 <FormMessage />
               </FormItem>
             )}
           />
           <Button
             type="submit"
-            className="h-11 w-full shadow-lg shadow-primary/25"
+            className="w-full"
             disabled={isSubmitting}
           >
             {isSubmitting ? (

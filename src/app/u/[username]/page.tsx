@@ -1,13 +1,15 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import axios, { AxiosError } from 'axios';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
-import { Loader2, MessageSquareQuote, Send } from 'lucide-react';
+import { Loader2 } from 'lucide-react';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
 import * as z from 'zod';
+import { Brand } from '@/components/Brand';
+import { Postbox } from '@/components/motion/Postbox';
 import { Button } from '@/components/ui/button';
 import {
   Form,
@@ -29,6 +31,8 @@ import {
 export default function SendMessage() {
   const { username } = useParams<{ username: string }>();
   const [isLoading, setIsLoading] = useState(false);
+  const [posted, setPosted] = useState(0);
+  const postboxRef = useRef<HTMLDivElement>(null);
 
   const form = useForm<z.infer<typeof messageSchema>>({
     resolver: zodResolver(messageSchema),
@@ -47,6 +51,9 @@ export default function SendMessage() {
       });
       toast.success(response.data.message);
       form.reset({ content: '' });
+      // On small screens the postbox sits above the form: bring it back into view.
+      postboxRef.current?.scrollIntoView({ block: 'nearest' });
+      setPosted((count) => count + 1);
     } catch (err) {
       const axiosError = err as AxiosError<ApiResponse>;
       toast.error(axiosError.response?.data.message ?? 'Failed to send message');
@@ -56,30 +63,23 @@ export default function SendMessage() {
   };
 
   return (
-    <div className="mesh-bg flex min-h-screen flex-col">
-      <header className="border-b border-white/10 px-4 py-4 sm:px-6">
-        <Link href="/" className="mx-auto flex max-w-2xl items-center gap-2.5">
-          <div className="flex size-8 items-center justify-center rounded-lg bg-primary/15 text-primary">
-            <MessageSquareQuote className="size-4" />
-          </div>
-          <span className="font-semibold tracking-tight">True Feedback</span>
-        </Link>
-      </header>
+    <div className="flex min-h-svh flex-col lg:flex-row">
+      <div ref={postboxRef} className="relative lg:w-[45%]">
+        <div className="absolute left-4 top-3 z-10 sm:left-6">
+          <Brand />
+        </div>
+        <Postbox
+          posted={posted}
+          className="mt-14 h-60 w-full sm:h-80 lg:sticky lg:mt-0 lg:top-0 lg:h-svh lg:mask-r-from-85%"
+        />
+      </div>
 
-      <main className="flex flex-1 items-center justify-center px-4 py-12 sm:px-6">
-        <div className="glass-panel glow-ring w-full max-w-2xl p-8 sm:p-10">
-          <div className="mb-8 text-center">
-            <div className="mx-auto mb-4 flex size-14 items-center justify-center rounded-2xl bg-primary/15 text-primary">
-              <MessageSquareQuote className="size-7" />
-            </div>
-            <p className="text-sm font-medium text-primary">Anonymous message</p>
-            <h1 className="mt-2 text-2xl font-bold tracking-tight">
-              Send to <span className="gradient-text">@{username}</span>
-            </h1>
-            <p className="mt-2 text-sm text-muted-foreground">
-              Your identity stays completely private. Be kind and constructive.
-            </p>
-          </div>
+      <main className="flex flex-1 flex-col justify-center px-4 pb-12 sm:px-6 lg:py-16 lg:pr-12">
+        <div className="mx-auto w-full max-w-xl lg:mx-0">
+          <h1 className="display break-words text-3xl sm:text-5xl">Write to {username}</h1>
+          <p className="mb-6 mt-3 leading-relaxed">
+            They&apos;ll see your words, not your name. Be honest, and be kind about it.
+          </p>
 
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
@@ -91,8 +91,8 @@ export default function SendMessage() {
                     <FormLabel className="sr-only">Message</FormLabel>
                     <FormControl>
                       <Textarea
-                        placeholder="Write your anonymous message here..."
-                        className="min-h-[180px] max-h-[480px] resize-y border-white/10 bg-black/20 text-[15px] leading-relaxed"
+                        placeholder="Start writing…"
+                        className="min-h-56 max-h-[480px] resize-y rounded-sm border-0 bg-card p-5 shadow-lg shadow-foreground/15 font-typed text-lg leading-relaxed"
                         {...field}
                       />
                     </FormControl>
@@ -101,8 +101,8 @@ export default function SendMessage() {
                       <p
                         className={
                           wordCount > MAX_MESSAGE_WORDS
-                            ? 'text-xs text-destructive'
-                            : 'text-xs text-muted-foreground'
+                            ? 'ml-auto text-sm font-semibold text-destructive'
+                            : 'ml-auto text-sm text-muted-foreground'
                         }
                       >
                         {wordCount.toLocaleString()} / {MAX_MESSAGE_WORDS.toLocaleString()} words
@@ -113,7 +113,8 @@ export default function SendMessage() {
               />
               <Button
                 type="submit"
-                className="h-11 w-full gap-2 shadow-lg shadow-primary/25"
+                size="lg"
+                className="w-full sm:w-auto"
                 disabled={
                   isLoading ||
                   !messageContent?.trim() ||
@@ -123,24 +124,21 @@ export default function SendMessage() {
                 {isLoading ? (
                   <>
                     <Loader2 className="size-4 animate-spin" />
-                    Sending...
+                    Posting…
                   </>
                 ) : (
-                  <>
-                    <Send className="size-4" />
-                    Send anonymously
-                  </>
+                  'Post it unsigned'
                 )}
               </Button>
             </form>
           </Form>
 
-          <div className="mt-8 rounded-xl border border-white/10 bg-white/5 p-4 text-center">
-            <p className="text-sm text-muted-foreground">Want your own message board?</p>
-            <Button variant="outline" asChild className="mt-3 border-white/10">
-              <Link href="/sign-up">Create free account</Link>
-            </Button>
-          </div>
+          <p className="mt-10">
+            Want letters of your own?{' '}
+            <Link href="/sign-up" className="font-semibold underline underline-offset-4">
+              Get your link
+            </Link>
+          </p>
         </div>
       </main>
     </div>

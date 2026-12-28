@@ -4,9 +4,9 @@ import React, { useState } from 'react';
 import axios, { AxiosError } from 'axios';
 import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
-import { MessageSquareQuote, Trash2 } from 'lucide-react';
+import { Trash2 } from 'lucide-react';
 import { Message } from '@/lib/models/User';
-import { Card, CardContent, CardHeader } from '@/components/ui/card';
+import { Tilt } from '@/components/motion/Tilt';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -50,34 +50,28 @@ export function MessageCard({ message, onMessageDeleteAction }: MessageCardProps
   };
 
   return (
-    <Card className="group border-white/10 bg-card/60 transition-all hover:border-primary/30 hover:shadow-lg hover:shadow-primary/5">
-      <CardHeader className="pb-3">
-        <div className="flex items-start justify-between gap-3">
-          <div className="flex gap-3">
-            <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/15 text-primary">
-              <MessageSquareQuote className="size-5" />
-            </div>
-            <div className="min-w-0">
-              <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-                Anonymous
-              </p>
-              <p className="mt-1 text-sm text-muted-foreground">
-                {dayjs(message.createdAt).fromNow()} ·{' '}
-                {dayjs(message.createdAt).format('MMM D, YYYY')}
-              </p>
-            </div>
-          </div>
+    <Tilt className="h-full">
+      <article className="paper flex h-full flex-col p-5 sm:p-6">
+        <div className="mb-3 flex items-center justify-between gap-3">
+          <time
+            dateTime={dayjs(message.createdAt).toISOString()}
+            title={dayjs(message.createdAt).format('MMM D, YYYY')}
+            className="text-sm text-muted-foreground"
+          >
+            {dayjs(message.createdAt).fromNow()}
+          </time>
           <AlertDialog>
             <AlertDialogTrigger asChild>
               <Button
                 variant="ghost"
                 size="icon"
-                className="size-8 shrink-0 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 hover:bg-destructive/10 hover:text-destructive"
+                aria-label="Delete this message"
+                className="-mr-3 -mt-2 shrink-0 text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
               >
                 <Trash2 className="size-4" />
               </Button>
             </AlertDialogTrigger>
-            <AlertDialogContent className="border-white/10 bg-card">
+            <AlertDialogContent>
               <AlertDialogHeader>
                 <AlertDialogTitle>Delete this message?</AlertDialogTitle>
                 <AlertDialogDescription>
@@ -86,10 +80,9 @@ export function MessageCard({ message, onMessageDeleteAction }: MessageCardProps
                 </AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter>
-                <AlertDialogCancel className="border-white/10">Cancel</AlertDialogCancel>
+                <AlertDialogCancel>Cancel</AlertDialogCancel>
                 <AlertDialogAction
                   onClick={handleDeleteConfirm}
-                  className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
                 >
                   Delete
                 </AlertDialogAction>
@@ -97,22 +90,20 @@ export function MessageCard({ message, onMessageDeleteAction }: MessageCardProps
             </AlertDialogContent>
           </AlertDialog>
         </div>
-      </CardHeader>
-      <CardContent className="pt-0">
-        <p className="max-h-80 overflow-y-auto whitespace-pre-wrap break-words text-[15px] leading-relaxed text-foreground/90">
+        <p className="max-h-80 overflow-y-auto whitespace-pre-wrap break-words font-typed text-[17px] leading-relaxed">
           {message.content}
         </p>
         {feedback && (
           <p
             className={cn(
               'mt-3 text-xs',
-              isError ? 'text-destructive' : 'text-emerald-400'
+              isError ? 'text-destructive' : 'text-success'
             )}
           >
             {feedback}
           </p>
         )}
-      </CardContent>
-    </Card>
+      </article>
+    </Tilt>
   );
 }

@@ -6,6 +6,7 @@ import * as z from 'zod';
 import { signIn } from 'next-auth/react';
 import {
   Form,
+  FormControl,
   FormField,
   FormItem,
   FormLabel,
@@ -70,11 +71,13 @@ export default function SignInForm() {
             render={({ field }) => (
               <FormItem>
                 <FormLabel>Email or username</FormLabel>
-                <Input
-                  {...field}
-                  className="h-11 border-white/10 bg-black/20"
-                  placeholder="you@example.com"
-                />
+                <FormControl>
+                  <Input
+                    {...field}
+                    autoComplete="username"
+                    placeholder="you@example.com"
+                  />
+                </FormControl>
                 <FormMessage />
               </FormItem>
             )}
@@ -85,18 +88,19 @@ export default function SignInForm() {
             render={({ field }) => (
               <FormItem>
                 <FormLabel>Password</FormLabel>
-                <Input
-                  type="password"
-                  {...field}
-                  className="h-11 border-white/10 bg-black/20"
-                  placeholder="••••••••"
-                />
+                <FormControl>
+                  <Input
+                    type="password"
+                    {...field}
+                    autoComplete="current-password"
+                  />
+                </FormControl>
                 <FormMessage />
               </FormItem>
             )}
           />
           <Button
-            className="h-11 w-full shadow-lg shadow-primary/25"
+            className="w-full"
             type="submit"
             disabled={isLoading}
           >
@@ -111,9 +115,9 @@ export default function SignInForm() {
           </Button>
         </form>
       </Form>
-      <p className="mt-6 text-center text-sm text-muted-foreground">
+      <p className="mt-8 text-sm text-muted-foreground">
         Don&apos;t have an account?{' '}
-        <Link href="/sign-up" className="font-medium text-primary hover:underline">
+        <Link href="/sign-up" className="font-semibold text-foreground underline underline-offset-4">
           Create one
         </Link>
       </p>
